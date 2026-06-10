@@ -6,85 +6,44 @@
 <title>Spark – Find Your Match</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  :root {
-    --pink: #ff4d7d; --pink2: #ff6b9d; --dark: #0d0d1a;
-    --card: #1a1a2e; --text: #fff; --sub: rgba(255,255,255,0.6); --radius: 18px;
-  }
-  html, body {
-    width: 100%; height: 100%; background: #000;
-    display: flex; align-items: center; justify-content: center;
-    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
-    overflow: hidden;
-  }
-  #app {
-    width: min(100vw, calc(100vh * 9/16));
-    height: min(100vh, calc(100vw * 16/9));
-    position: relative; overflow: hidden; background: var(--dark);
-  }
-  .screen {
-    position: absolute; inset: 0; display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    opacity: 0; pointer-events: none; transition: opacity 0.5s ease;
-  }
+  :root { --pink: #ff4d7d; --dark: #0d0d1a; --card: #1a1a2e; --sub: rgba(255,255,255,0.6); }
+  html, body { width: 100%; height: 100%; background: #000; display: flex; align-items: center; justify-content: center; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif; overflow: hidden; }
+  #app { width: min(100vw, calc(100vh * 9/16)); height: min(100vh, calc(100vw * 16/9)); position: relative; overflow: hidden; background: var(--dark); }
+  .screen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.5s ease; }
   .screen.active { opacity: 1; pointer-events: all; }
 
-  /* ══ S1 ══ */
+  /* S1 */
   #s1 { background: linear-gradient(160deg, #0d0d1a 0%, #1a0a2e 50%, #0d0d1a 100%); }
   .s1-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, rgba(255,77,125,0.18) 0%, transparent 65%); pointer-events: none; }
   .s1-particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
   .particle { position: absolute; border-radius: 50%; background: rgba(255,77,125,0.25); animation: float linear infinite; }
   @keyframes float { 0%{transform:translateY(110%) scale(0.8);opacity:0} 10%{opacity:1} 90%{opacity:0.6} 100%{transform:translateY(-10%) scale(1.2);opacity:0} }
   .s1-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
-  .app-icon-wrap {
-    width: 120px; height: 120px; border-radius: 28px;
-    background: linear-gradient(135deg, #ff4d7d, #ff8c42);
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 0 60px rgba(255,77,125,0.55), 0 12px 40px rgba(0,0,0,0.5);
-    margin-bottom: 22px; animation: iconPulse 3s ease-in-out infinite;
-  }
-  @keyframes iconPulse {
-    0%,100%{box-shadow:0 0 60px rgba(255,77,125,0.55),0 12px 40px rgba(0,0,0,0.5);transform:scale(1)}
-    50%{box-shadow:0 0 90px rgba(255,77,125,0.8),0 16px 50px rgba(0,0,0,0.5);transform:scale(1.04)}
-  }
-  .app-icon-wrap svg { width: 64px; height: 64px; }
+  .app-icon-wrap { width: 120px; height: 120px; border-radius: 28px; background: linear-gradient(135deg, #ff4d7d, #ff8c42); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 60px rgba(255,77,125,0.55), 0 12px 40px rgba(0,0,0,0.5); margin-bottom: 22px; animation: iconPulse 3s ease-in-out infinite; }
+  @keyframes iconPulse { 0%,100%{box-shadow:0 0 60px rgba(255,77,125,0.55),0 12px 40px rgba(0,0,0,0.5);transform:scale(1)} 50%{box-shadow:0 0 90px rgba(255,77,125,0.8),0 16px 50px rgba(0,0,0,0.5);transform:scale(1.04)} }
   .app-name { font-size: 36px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
-  .app-tagline { font-size: 14px; color: var(--sub); margin-top: 6px; margin-bottom: 28px; letter-spacing: 0.5px; }
+  .app-tagline { font-size: 14px; color: var(--sub); margin-top: 6px; margin-bottom: 28px; }
   .stars { display: flex; gap: 3px; margin-bottom: 6px; }
   .stars span { color: #ffd700; font-size: 18px; }
   .rating-text { font-size: 12px; color: var(--sub); margin-bottom: 32px; }
-  .btn-download {
-    width: 260px; height: 58px;
-    background: linear-gradient(90deg, #ff4d7d, #ff6b9d);
-    border: none; border-radius: 32px; cursor: pointer;
-    color: #fff; font-size: 17px; font-weight: 700; letter-spacing: 0.3px;
-    box-shadow: 0 8px 32px rgba(255,77,125,0.5);
-    transition: transform 0.15s, box-shadow 0.15s;
-    display: flex; align-items: center; justify-content: center; gap: 10px;
-  }
+  .btn-download { width: 260px; height: 58px; background: linear-gradient(90deg, #ff4d7d, #ff6b9d); border: none; border-radius: 32px; cursor: pointer; color: #fff; font-size: 17px; font-weight: 700; box-shadow: 0 8px 32px rgba(255,77,125,0.5); transition: transform 0.15s; display: flex; align-items: center; justify-content: center; gap: 10px; }
   .btn-download:active { transform: scale(0.96); }
-  .preview-cards {
-    position: absolute; bottom: 70px; left: 0; right: 0;
-    display: flex; justify-content: center; gap: 10px; pointer-events: none; z-index: 1;
-  }
-  .p-card {
-    width: 88px; height: 116px; border-radius: 14px; overflow: hidden;
-    background: var(--card); border: 1.5px solid rgba(255,77,125,0.3); position: relative;
-  }
+  .preview-cards { position: absolute; bottom: 70px; left: 0; right: 0; display: flex; justify-content: center; gap: 10px; pointer-events: none; z-index: 1; }
+  .p-card { width: 88px; height: 116px; border-radius: 14px; overflow: hidden; background: var(--card); border: 1.5px solid rgba(255,77,125,0.3); position: relative; }
   .p-card img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .p-card-grad { position: absolute; bottom: 0; left: 0; right: 0; height: 40px; background: linear-gradient(transparent, rgba(0,0,0,0.75)); }
   .p-card-name { position: absolute; bottom: 6px; left: 6px; font-size: 11px; font-weight: 600; color: #fff; }
   .s1-footer { position: absolute; bottom: 20px; font-size: 11px; color: rgba(255,255,255,0.25); text-align: center; z-index: 2; }
 
-  /* ══ S2 ══ */
+  /* S2 */
   #s2 { background: linear-gradient(160deg, #0d0d1a, #1a0a2e); }
   .install-wrap { display: flex; flex-direction: column; align-items: center; }
   .install-icon { width: 90px; height: 90px; border-radius: 22px; background: linear-gradient(135deg, #ff4d7d, #ff8c42); display: flex; align-items: center; justify-content: center; margin-bottom: 24px; box-shadow: 0 8px 40px rgba(255,77,125,0.4); }
   .install-title { font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 8px; }
   .install-sub { font-size: 14px; color: var(--sub); margin-bottom: 40px; }
-  .progress-track { width: 240px; height: 6px; border-radius: 3px; background: rgba(255,255,255,0.1); overflow: hidden; margin-bottom: 14px; }
+  .progress-track { width: 240px; height: 6px; border-radius: 3px; background: rgba(255,255,255,0.1); overflow: hidden; margin-bottom: 24px; }
   .progress-fill { height: 100%; width: 0%; border-radius: 3px; background: linear-gradient(90deg, #ff4d7d, #ff8c42); transition: width 0.05s linear; }
-  .install-pct { font-size: 13px; color: var(--sub); }
-  .install-steps { margin-top: 30px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .install-steps { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
   .i-step { display: flex; align-items: center; gap: 10px; font-size: 13px; color: rgba(255,255,255,0.4); transition: color 0.3s; }
   .i-step.done { color: #fff; }
   .i-step-dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; transition: all 0.3s; flex-shrink: 0; }
@@ -92,26 +51,16 @@
   .i-step-dot::after { content: '✓'; font-size: 10px; color: #fff; opacity: 0; transition: opacity 0.3s; }
   .i-step.done .i-step-dot::after { opacity: 1; }
 
-  /* ══ S3 ══ */
+  /* S3 */
   #s3 { background: linear-gradient(180deg, #1a1a2e 0%, #0d0d1a 100%); justify-content: flex-start; }
   .s3-header { width: 100%; padding: 20px 20px 14px; background: linear-gradient(180deg, rgba(13,13,26,0.98), rgba(13,13,26,0.7)); z-index: 10; }
   .s3-header-title { font-size: 15px; font-weight: 600; color: var(--sub); letter-spacing: 0.5px; text-align: center; }
   .s3-header-sub { font-size: 22px; font-weight: 800; color: #fff; text-align: center; margin-top: 2px; }
   .notif-list { width: 100%; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; overflow: hidden; }
-  .notif {
-    background: rgba(30,30,50,0.95); border: 1px solid rgba(255,77,125,0.2);
-    border-radius: 16px; padding: 10px 12px;
-    display: flex; align-items: center; gap: 10px; cursor: pointer;
-    transform: translateY(-80px); opacity: 0;
-    transition: transform 0.45s cubic-bezier(0.34,1.3,0.64,1), opacity 0.35s ease, background 0.15s;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-  }
+  .notif { background: rgba(30,30,50,0.95); border: 1px solid rgba(255,77,125,0.2); border-radius: 16px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; cursor: pointer; transform: translateY(-80px); opacity: 0; transition: transform 0.45s cubic-bezier(0.34,1.3,0.64,1), opacity 0.35s ease, background 0.15s; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
   .notif.visible { transform: translateY(0); opacity: 1; }
   .notif:active { background: rgba(255,77,125,0.15); }
-  .notif-avatar {
-    width: 48px; height: 48px; border-radius: 50%; overflow: hidden;
-    border: 2px solid rgba(255,77,125,0.5); flex-shrink: 0;
-  }
+  .notif-avatar { width: 48px; height: 48px; border-radius: 50%; overflow: hidden; border: 2px solid rgba(255,77,125,0.5); flex-shrink: 0; }
   .notif-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .notif-body { flex: 1; min-width: 0; }
   .app-label { display: flex; align-items: center; gap: 5px; margin-bottom: 3px; }
@@ -124,40 +73,16 @@
   .notif-badge { width: 9px; height: 9px; border-radius: 50%; background: #ff4d7d; box-shadow: 0 0 6px rgba(255,77,125,0.8); }
   .s3-tap-hint { position: absolute; bottom: 20px; font-size: 12px; color: rgba(255,255,255,0.25); z-index: 10; }
 
-  /* ══ S4 ══ */
+  /* S4 */
   #s4 { background: #000; padding: 0; justify-content: flex-start; }
-  .video-split { width: 100%; flex: 1; display: flex; flex-direction: column; }
-  .video-half { flex: 1; position: relative; overflow: hidden; background: #111; }
-  .video-half video { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .video-half-label {
-    position: absolute; top: 12px; left: 14px;
-    background: rgba(0,0,0,0.45); backdrop-filter: blur(6px);
-    border-radius: 20px; padding: 4px 10px;
-    font-size: 12px; color: #fff; font-weight: 600;
-    display: flex; align-items: center; gap: 5px;
-  }
+  .video-split { width: 100%; flex: 1; display: flex; flex-direction: column; position: relative; }
+  .video-full { flex: 1; position: relative; overflow: hidden; background: #111; }
+  .video-full video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.6s; }
+  .video-half-label { position: absolute; top: 12px; left: 14px; background: rgba(0,0,0,0.45); backdrop-filter: blur(6px); border-radius: 20px; padding: 4px 10px; font-size: 12px; color: #fff; font-weight: 600; display: flex; align-items: center; gap: 5px; z-index: 5; }
   .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #4cff72; animation: livePulse 1.2s ease-in-out infinite; }
   @keyframes livePulse { 0%,100%{opacity:1}50%{opacity:0.3} }
-  /* caller photo overlay when video fails */
-  .video-photo {
-    position: absolute; inset: 0;
-    display: none; align-items: center; justify-content: center;
-    overflow: hidden;
-  }
-  .video-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-  .video-photo.show { display: flex; }
-  .video-divider { height: 2px; background: #000; z-index: 5; flex-shrink: 0; }
-  .call-controls {
-    width: 100%; padding: 14px 0 18px;
-    background: rgba(10,10,20,0.97);
-    display: flex; align-items: center; justify-content: center; gap: 22px;
-    flex-shrink: 0; border-top: 1px solid rgba(255,255,255,0.06);
-  }
-  .ctrl-btn {
-    width: 58px; height: 58px; border-radius: 50%; border: none; cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    transition: transform 0.15s; background: rgba(255,255,255,0.1);
-  }
+  .call-controls { width: 100%; padding: 14px 0 18px; background: rgba(10,10,20,0.97); display: flex; align-items: center; justify-content: center; gap: 22px; flex-shrink: 0; border-top: 1px solid rgba(255,255,255,0.06); }
+  .ctrl-btn { width: 58px; height: 58px; border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.15s; background: rgba(255,255,255,0.1); }
   .ctrl-btn:active { transform: scale(0.9); }
   .ctrl-btn.end { background: #ff3b4e; width: 68px; height: 68px; box-shadow: 0 6px 24px rgba(255,59,78,0.5); }
   .ctrl-btn svg { width: 26px; height: 26px; }
@@ -165,6 +90,13 @@
   .ctrl-label { font-size: 10px; color: rgba(255,255,255,0.5); margin-top: 5px; text-align: center; }
   .ctrl-wrap { display: flex; flex-direction: column; align-items: center; }
   .call-timer { position: absolute; bottom: 88px; left: 0; right: 0; text-align: center; font-size: 13px; color: rgba(255,255,255,0.5); font-variant-numeric: tabular-nums; letter-spacing: 1px; z-index: 10; }
+
+  /* S5 */
+  #s5 { background: #000; padding: 0; }
+  #s5 video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .s5-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 55%); z-index: 2; }
+  .s5-content { position: absolute; bottom: 60px; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 20px; z-index: 3; }
+  .s5-title { font-size: 26px; font-weight: 800; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,0.5); text-align: center; padding: 0 20px; }
 
   #overlay { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 100; transition: opacity 0.35s ease; }
   #overlay.show { opacity: 1; pointer-events: all; }
@@ -205,9 +137,9 @@
       </button>
     </div>
     <div class="preview-cards">
-      <div class="p-card"><img src="https://raw.githubusercontent.com/albinalitvin-create/videos-/main/download%20(84).jpg" onerror="this.style.display='none'"><div class="p-card-grad"></div><div class="p-card-name">Emma</div></div>
-      <div class="p-card"><img src="https://raw.githubusercontent.com/albinalitvin-create/videos-/main/download%20(85).jpg" onerror="this.style.display='none'"><div class="p-card-grad"></div><div class="p-card-name">Sophia</div></div>
-      <div class="p-card"><img src="https://raw.githubusercontent.com/albinalitvin-create/videos-/main/download%20(86).jpg" onerror="this.style.display='none'"><div class="p-card-grad"></div><div class="p-card-name">Olivia</div></div>
+      <div class="p-card"><img src="https://res.cloudinary.com/dlwxxjey3/image/upload/v1781041024/download_84_pcnyhc.jpg"><div class="p-card-grad"></div><div class="p-card-name">Emma</div></div>
+      <div class="p-card"><img src="https://res.cloudinary.com/dlwxxjey3/image/upload/v1781041025/download_85_uoqjjs.jpg"><div class="p-card-grad"></div><div class="p-card-name">Sophia</div></div>
+      <div class="p-card"><img src="https://res.cloudinary.com/dlwxxjey3/image/upload/v1781041024/download_86_gnom1w.jpg"><div class="p-card-grad"></div><div class="p-card-name">Olivia</div></div>
     </div>
     <div class="s1-footer">By downloading you agree to our Terms &amp; Privacy Policy</div>
   </div>
@@ -221,7 +153,6 @@
       <div class="install-title">Installing Spark…</div>
       <div class="install-sub">This will only take a moment</div>
       <div class="progress-track"><div class="progress-fill" id="pFill"></div></div>
-      <div class="install-pct" id="pPct">0%</div>
       <div class="install-steps">
         <div class="i-step" id="step1"><div class="i-step-dot"></div> Downloading package</div>
         <div class="i-step" id="step2"><div class="i-step-dot"></div> Verifying files</div>
@@ -244,15 +175,9 @@
   <!-- S4 -->
   <div class="screen" id="s4">
     <div class="video-split">
-      <div class="video-half">
-        <video id="vMan" autoplay loop muted playsinline></video>
-        <div class="video-photo" id="phMan"><img src="https://raw.githubusercontent.com/albinalitvin-create/videos-/main/download%20(84).jpg"></div>
-        <div class="video-half-label"><span class="live-dot"></span> You</div>
-      </div>
-      <div class="video-divider"></div>
-      <div class="video-half">
-        <video id="vWoman" autoplay loop muted playsinline></video>
-        <div class="video-photo" id="phWoman"><img id="callerPhoto" src="https://raw.githubusercontent.com/albinalitvin-create/videos-/main/download%20(85).jpg"></div>
+      <div class="video-full">
+        <video id="vA" autoplay loop muted playsinline></video>
+        <video id="vB" autoplay loop muted playsinline style="opacity:0;"></video>
         <div class="video-half-label"><span class="live-dot"></span> <span id="callerName">Emma</span></div>
       </div>
     </div>
@@ -279,28 +204,36 @@
     </div>
   </div>
 
+  <!-- S5 -->
+  <div class="screen" id="s5">
+    <video id="vFinal" autoplay loop muted playsinline></video>
+    <div class="s5-overlay"></div>
+    <div class="s5-content">
+      <div class="s5-title">Find your match today 💕</div>
+      <button class="btn-download" onclick="transition(()=>showScreen('s1'))">Open Spark</button>
+    </div>
+  </div>
+
 </div>
 <script>
-/* ─── CONFIG ─── */
-const BASE = "https://res.cloudinary.com/dlwxxjey3/";
 const VIDEOS = {
-  man:   "https://res.cloudinary.com/dlwxxjey3/video/upload/v1781041036/Beautiful_world_culture_moments_and_clever_inspiration_for_daily_inspiration_for_travel_lovers_-_Pin-896849713313751107_4_rysinw.mp4",
-  woman: "https://res.cloudinary.com/dlwxxjey3/video/upload/v1781041046/Save_Fresh_travel_bucket_list_ideas_that_feel_fresh_practical_and_surprisingly_easy_to_try_for_your_next_inspiration_board_-_Pin-667869819751694995_hqrt5s.mp4"
+  woman: "https://res.cloudinary.com/dlwxxjey3/video/upload/v1781041036/Beautiful_world_culture_moments_and_clever_inspiration_for_daily_inspiration_for_travel_lovers_-_Pin-896849713313751107_4_rysinw.mp4",
+  man:   "https://res.cloudinary.com/dlwxxjey3/video/upload/v1781041046/Save_Fresh_travel_bucket_list_ideas_that_feel_fresh_practical_and_surprisingly_easy_to_try_for_your_next_inspiration_board_-_Pin-667869819751694995_hqrt5s.mp4"
 };
 
 const NOTIFS = [
-  { name:"Emma",      img: "https://res.cloudinary.com/dlwxxjey3/image/upload/v1781041024/download_84_pcnyhc.jpg",      msg:"Hey! I think we'd match perfectly 😊", time:"now" },
-  { name:"Sophia",    img: "https://res.cloudinary.com/dlwxxjey3/image/upload/v1781041025/download_85_uoqjjs.jpg",      msg:"You seem really interesting… 👀",       time:"1m"  },
-  { name:"Olivia",    img: "https://res.cloudinary.com/dlwxxjey3/image/upload/v1781041024/download_86_gnom1w.jpg",      msg:"Just started chatting — say hi! 🌟",    time:"2m"  },
-  { name:"Mia",       img: "https://res.cloudinary.com/dlwxxjey3/image/upload/v1781041024/download_87_vtiody.jpg",      msg:"We have so much in common 🎶",           time:"3m"  },
-  { name:"Ava",       img: "https://res.cloudinary.com/dlwxxjey3/image/upload/v1781041024/download_88_lualnk.jpg",      msg:"Can't wait to hear from you! 💌",        time:"4m"  },
-  { name:"Charlotte", img: "https://res.cloudinary.com/dlwxxjey3/image/upload/v1781041035/Demitra_Kalogeras_nf4w2f.jpg", msg:"Your profile caught my eye ✨",         time:"5m"  }
+  { name:"Emma",      img:"https://res.cloudinary.com/dlwxxjey3/image/upload/v1781041024/download_84_pcnyhc.jpg",       msg:"Hey! I think we'd match perfectly 😊", time:"now" },
+  { name:"Sophia",    img:"https://res.cloudinary.com/dlwxxjey3/image/upload/v1781041025/download_85_uoqjjs.jpg",       msg:"You seem really interesting… 👀",       time:"1m"  },
+  { name:"Olivia",    img:"https://res.cloudinary.com/dlwxxjey3/image/upload/v1781041024/download_86_gnom1w.jpg",       msg:"Just started chatting — say hi! 🌟",    time:"2m"  },
+  { name:"Mia",       img:"https://res.cloudinary.com/dlwxxjey3/image/upload/v1781041024/download_87_vtiody.jpg",       msg:"We have so much in common 🎶",           time:"3m"  },
+  { name:"Ava",       img:"https://res.cloudinary.com/dlwxxjey3/image/upload/v1781041024/download_88_lualnk.jpg",       msg:"Can't wait to hear from you! 💌",        time:"4m"  },
+  { name:"Charlotte", img:"https://res.cloudinary.com/dlwxxjey3/image/upload/v1781041035/Demitra_Kalogeras_nf4w2f.jpg", msg:"Your profile caught my eye ✨",          time:"5m"  }
 ];
 
 const $ = id => document.getElementById(id);
 const overlay = $('overlay');
-let callSeconds=0, callInterval=null, micOn=true, camOn=true;
-let chosenName="Emma", chosenImg=BASE+"girl1.jpg";
+let callSeconds=0, callInterval=null, switchInterval=null, micOn=true, camOn=true;
+let chosenName="Emma";
 
 function transition(fn){ overlay.classList.add('show'); setTimeout(()=>{ fn(); overlay.classList.remove('show'); },380); }
 function showScreen(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); $(id).classList.add('active'); }
@@ -308,17 +241,16 @@ function showScreen(id){ document.querySelectorAll('.screen').forEach(s=>s.class
 function updateClock(){ const d=new Date(); $('sbTime').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0'); }
 updateClock(); setInterval(updateClock,30000);
 
-/* particles */
 (function(){ const c=$('particles'); for(let i=0;i<18;i++){ const p=document.createElement('div'); p.className='particle'; const s=4+Math.random()*8; p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;animation-duration:${5+Math.random()*8}s;animation-delay:${-Math.random()*10}s;`; c.appendChild(p); } })();
 
 function goInstall(){ transition(()=>{ showScreen('s2'); runInstall(); }); }
 
 function runInstall(){
-  const fill=$('pFill'), pct=$('pPct');
+  const fill=$('pFill');
   const steps=[['step1',25],['step2',55],['step3',85],['step4',100]];
   let cur=0, si=0;
   const iv=setInterval(()=>{
-    cur++; fill.style.width=cur+'%'; pct.textContent=cur+'%';
+    cur++; fill.style.width=cur+'%';
     if(si<steps.length && cur>=steps[si][1]){ $(steps[si][0]).classList.add('done'); si++; }
     if(cur>=100){ clearInterval(iv); setTimeout(()=>transition(()=>{ showScreen('s3'); buildNotifs(); }),300); }
   },10);
@@ -329,14 +261,14 @@ function buildNotifs(){
   NOTIFS.forEach((n,i)=>{
     const el=document.createElement('div'); el.className='notif';
     el.innerHTML=`
-      <div class="notif-avatar"><img src="${n.img}" onerror="this.parentElement.innerHTML='<div style=width:100%;height:100%;background:linear-gradient(135deg,#ff4d7d22,#ff4d7d44);display:flex;align-items:center;justify-content:center;font-size:22px>💕</div>'"></div>
+      <div class="notif-avatar"><img src="${n.img}"></div>
       <div class="notif-body">
         <div class="app-label"><div class="app-label-icon"></div><span class="app-label-name">SPARK</span></div>
         <div class="notif-name">${n.name}</div>
         <div class="notif-msg">${n.msg}</div>
       </div>
       <div class="notif-right"><span class="notif-time">${n.time}</span><div class="notif-badge"></div></div>`;
-    el.addEventListener('click',()=>{ chosenName=n.name; chosenImg=n.img; goCall(); });
+    el.addEventListener('click',()=>{ chosenName=n.name; goCall(); });
     list.appendChild(el);
     setTimeout(()=>el.classList.add('visible'), 180+i*280);
   });
@@ -346,36 +278,39 @@ function goCall(){
   transition(()=>{
     showScreen('s4');
     $('callerName').textContent=chosenName;
-    $('callerPhoto').src=chosenImg;
     setupVideos();
     startCallTimer();
   });
 }
 
 function setupVideos(){
-  function tryLoad(vid, src, ph){
-    vid.src=src; vid.load();
-    vid.play().then(()=>{ ph.classList.remove('show'); }).catch(()=>{ ph.classList.add('show'); });
-    vid.addEventListener('error',()=>ph.classList.add('show'),{once:true});
-  }
-  tryLoad($('vMan'),   VIDEOS.man,   $('phMan'));
-  tryLoad($('vWoman'), VIDEOS.woman, $('phWoman'));
+  const vA=$('vA'), vB=$('vB');
+  vA.src=VIDEOS.woman; vA.load(); vA.play();
+  vB.src=VIDEOS.man;   vB.load(); vB.play();
+  let showA=true;
+  if(switchInterval) clearInterval(switchInterval);
+  switchInterval=setInterval(()=>{
+    showA=!showA;
+    vA.style.opacity=showA?'1':'0';
+    vB.style.opacity=showA?'0':'1';
+  },4000);
 }
 
 function startCallTimer(){
   callSeconds=0; if(callInterval) clearInterval(callInterval);
   callInterval=setInterval(()=>{
     callSeconds++;
-    const m=String(Math.floor(callSeconds/60)).padStart(2,'0');
-    const s=String(callSeconds%60).padStart(2,'0');
-    $('callTimer').textContent=m+':'+s;
+    $('callTimer').textContent=String(Math.floor(callSeconds/60)).padStart(2,'0')+':'+String(callSeconds%60).padStart(2,'0');
   },1000);
 }
 
 function endCall(){
   clearInterval(callInterval);
-  [$('vMan'),$('vWoman')].forEach(v=>{ v.pause(); v.src=''; });
-  transition(()=>showScreen('s1'));
+  clearInterval(switchInterval);
+  [$('vA'),$('vB')].forEach(v=>{ v.pause(); v.src=''; });
+  const vf=$('vFinal');
+  vf.src=VIDEOS.woman; vf.load(); vf.play();
+  transition(()=>showScreen('s5'));
 }
 
 function toggleMic(){ micOn=!micOn; $('btnMic').style.background=micOn?'rgba(255,255,255,0.1)':'rgba(255,59,48,0.7)'; }
